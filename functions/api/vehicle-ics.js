@@ -5,6 +5,7 @@ import {fail, limited} from "../_lib.js";
 // un link a un indirizzo vero invece apre "Aggiungi al calendario". Non salva niente.
 // GET /api/vehicle-ics?e=<voce>~<AAAA-MM-GG>~<giorni avviso,…>[~<nome>]&e=…
 //   voce: assicurazione | bollo | revisione | tagliando | invernali | estive | patente | x<id> (voce dell'utente, con nome)
+//   nome: per le voci x<id> è il nome della voce; per le altre, se c'è, è il nome del veicolo (chi ha più veicoli)
 const KINDS = {
   assicurazione:{name:"Assicurazione RC", icon:"🛡️"}, bollo:{name:"Bollo auto", icon:"🧾"}, revisione:{name:"Revisione", icon:"🔧"},
   tagliando:{name:"Tagliando", icon:"🛢️"}, invernali:{name:"Gomme invernali", icon:"❄️"}, estive:{name:"Gomme estive", icon:"☀️"},
@@ -53,7 +54,8 @@ export async function onRequestGet({request, env}){
     const [y, m, d] = due.split("-").map(Number);
     const day = due.replace(/-/g, "");
     const next = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10).replace(/-/g, "");
-    const title = `${icon} Scadenza ${name}`;
+    const vehicle = preset ? clean(nm, 30) : "";
+    const title = `${icon} Scadenza ${name}${vehicle ? ` (${vehicle})` : ""}`;
     lines.push("BEGIN:VEVENT", `UID:${kind}@vehicle-scadenze`, `SEQUENCE:${seq}`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${next}`,
       `SUMMARY:${icsText(title)}`, `DESCRIPTION:${icsText("Quando hai fatto, segnalo nell'app Vehicle: " + APP)}`, `URL:${APP}`, "TRANSP:TRANSPARENT");
