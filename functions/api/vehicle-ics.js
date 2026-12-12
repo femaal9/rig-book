@@ -58,7 +58,7 @@ export async function onRequestGet({request, env}){
       `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${next}`,
       `SUMMARY:${icsText(title)}`, `DESCRIPTION:${icsText("Quando hai fatto, segnalo nell'app Vehicle: " + APP)}`, `URL:${APP}`, "TRANSP:TRANSPARENT");
     for(const a of alarms){
-      const what = a === 0 ? `Oggi: ${name}` : `${name}: scadenza tra ${a} giorni`;
+      const what = a === 0 ? `Oggi: ${name}` : a === 1 ? `${name}: scadenza domani` : `${name}: scadenza tra ${a} giorni`;
       lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(what)}`, `TRIGGER:${trigger(a)}`, "END:VALARM");
     }
     lines.push("END:VEVENT");
