@@ -2,7 +2,7 @@
 // Nessun dato personale: un "conto" anonimo, i token dei dispositivi (solo l'impronta SHA-256) e i pezzi.
 
 // siti da cui l'app può chiamare il server (oltre allo stesso indirizzo del server)
-export const ORIGINS = ["https://femaal9.github.io"];
+export const ORIGINS = [];  // 29/12/2026: app e server stanno sullo stesso indirizzo (rig-book.pages.dev)
 export const MAX_ITEMS = 5000;          // pezzi per conto
 export const MAX_ITEM_BYTES = 100000;   // un pezzo, in JSON
 export const CODE_MINUTES = 10;         // validità del codice per collegare un dispositivo

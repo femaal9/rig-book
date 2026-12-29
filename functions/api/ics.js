@@ -41,7 +41,7 @@ export async function onRequestGet({request, env}){
   const info = [
     changed && `Ultimo cambio: ${itDate(changed)}.`,
     what && `Corde: ${what}.`,
-    "Quando le cambi, aggiorna la data in Rig Book: https://femaal9.github.io/rig-book/",
+    "Quando le cambi, aggiorna la data in Rig Book: https://rig-book.pages.dev/",
   ].filter(Boolean).map(icsText).join("\\n");
 
   const lines = [

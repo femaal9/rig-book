@@ -1,6 +1,6 @@
 import {fail, limited} from "../_lib.js";
 
-// Promemoria di Vehicle (app delle scadenze dell'auto, femaal9.github.io/scadenze-auto) come file .ics creato al volo.
+// Promemoria di Vehicle (app delle scadenze dell'auto, vehicles-app.femaal9.workers.dev) come file .ics creato al volo.
 // Serve perché sull'iPhone l'app installata sulla schermata Home non riesce ad aprire un .ics creato sul telefono:
 // un link a un indirizzo vero invece apre "Aggiungi al calendario". Non salva niente.
 // GET /api/vehicle-ics?e=<voce>~<AAAA-MM-GG>~<giorni avviso,…>[~<nome>]&e=…
@@ -11,7 +11,7 @@ const KINDS = {
   tagliando:{name:"Tagliando", icon:"🛢️"}, invernali:{name:"Gomme invernali", icon:"❄️"}, estive:{name:"Gomme estive", icon:"☀️"},
   patente:{name:"Patente", icon:"🪪"},
 };
-const APP = "https://femaal9.github.io/scadenze-auto/";
+const APP = "https://vehicles-app.femaal9.workers.dev/";
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const clean = (s, max) => String(s ?? "").replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, " ").trim().slice(0, max);
 const icsText = s => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,");
